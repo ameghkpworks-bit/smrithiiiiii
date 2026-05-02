@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* Notebook */
+.notebook {
+    width: 650px;
+    padding: 40px 30px;
+    background: repeating-linear-gradient(
+        #fff,
+        #fff 28px,
+        #d1d9e0 29px
+    );
+    border-left: 6px solid #ff4d6d;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    line-height: 30px;
+    font-size: 20px;
+    font-family: 'Dancing Script', cursive;
+    color: #333;
+    border-radius: 12px;
+    transform: scale(0.8);
+    opacity: 0;
+    animation: openBook 2s ease forwards;
+}
+
+@keyframes openBook {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Text typing */
+#text {
+    white-space: pre-wrap;
+    overflow: hidden;
+    border-right: 2px solid #ff4d6d;
+    width: 0;
+    animation: typing 10s steps(600, end) forwards, blink 1s infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 6s infinite ease-in;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Stars -->
+<script>
+for (let i = 0; i < 60; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = (1 + Math.random() * 2) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+<!-- Hearts -->
+<script>
+for (let i = 0; i < 15; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- Notebook -->
+<div class="notebook">
+<div id="text">
+Hey…
+
+I know I messed up yesterday, and I know I hurt you.  
+I’m really sorry for what I said… I didn’t mean it at all.
+
+I miss the way we talk,  
+I miss your presence,  
+I miss… you.
+
+And yeah… some of your words hurt me too…  
+but I understand… 
+
+And that’s okay.
+
+Take your time…  
+I’ll be right here…  
+Love youuu smrithiiiii
+waiting for us to feel normal again ❤️
+</div>
+</div>
+
+<!-- Optional Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+</body>
+</html>
